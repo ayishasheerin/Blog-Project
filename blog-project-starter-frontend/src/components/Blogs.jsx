@@ -27,7 +27,7 @@ function Blogs() {
           // You can redirect the user to the login page or perform any other actions as needed
         }
       });
-        axios.get("http://localhost:5000/api/blogs").then((res) => {
+        axios.get("https://blog-project-starter-backend-seven.vercel.app/api/blogs").then((res) => {
             console.log(res.data)
             setBlogs(res.data)
         }).catch(() => {
@@ -44,10 +44,10 @@ function Blogs() {
 
     const handleLike = async (blog_id) => {
         try {
-            const response = await axios.patch(`http://localhost:5000/api/blogs/like/${blog_id}`);
+            const response = await axios.patch(`https://blog-project-starter-backend-seven.vercel.app/api/blogs/like/${blog_id}`);
             // After successfully updating the likes count in the backend, fetch the updated list of blogs
             if (response.status === 200) {
-                axios.get("http://localhost:5000/api/blogs").then((res) => {
+                axios.get("https://blog-project-starter-backend-seven.vercel.app/api/blogs").then((res) => {
                     console.log(res.data)
                     setBlogs(res.data)
                 }).catch(() => {
@@ -72,7 +72,7 @@ function Blogs() {
     const likes = 0
 
     try {
-        const response = await axios.post("http://localhost:5000/api/blogs", {
+        const response = await axios.post("https://blog-project-starter-backend-seven.vercel.app/api/blogs", {
             newTitle,
             date,
             newContent,
@@ -81,7 +81,7 @@ function Blogs() {
 
         console.log("Blog added:", response.data)
 
-        const updatedBlogs = await axios.get("http://localhost:5000/api/blogs")
+        const updatedBlogs = await axios.get("https://blog-project-starter-backend-seven.vercel.app/api/blogs")
         setBlogs(updatedBlogs.data)
 
         setNewTitle('')
