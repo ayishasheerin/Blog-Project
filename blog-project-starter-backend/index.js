@@ -1,5 +1,8 @@
 // server.js
 
+require('dotenv').config()
+const dns = require('dns')
+dns.setServers(['8.8.8.8', '1.1.1.1'])
 const express = require('express');
 const bodyParser = require('body-parser');
 const mongoose = require('mongoose');
@@ -12,8 +15,10 @@ app.use(cors())
 app.use(bodyParser.json());
 
 // MongoDB Connection
-mongoose.connect('mongodb://localhost:27017/blogDB').then(()=>{
-    console.log("Connection Successfull")
+mongoose.connect(process.env.MONGODB_URI).then(() => {
+    console.log("MongoDB Atlas Connected Successfully")
+}).catch((err) => {
+    console.log("MongoDB Connection Error:", err)
 })
 
 
