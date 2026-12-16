@@ -8,14 +8,17 @@ function Login() {
     const [password, setPassword] = useState('');
     const [err, setErr] = useState('');
 
-    useEffect(() => {
-        window.scrollTo(0, 0);
-        auth.onAuthStateChanged((user) => {
-                if (user) {
-                    navigate('/home');
-                } 
-              });
-    }, []);
+useEffect(() => {
+    window.scrollTo(0, 0);
+
+    const unsubscribe = auth.onAuthStateChanged((user) => {
+        if (user) {
+            navigate('/home');
+        }
+    });
+
+    return () => unsubscribe();
+}, [navigate]);
 
     const handleLogin = (e) => {
         e.preventDefault();
